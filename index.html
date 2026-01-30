@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Namthip 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- พื้นหลังสำหรับกองทัพแมว -->
+    <div id="cat-army-container"></div>
+
+    <!-- ส่วนเนื้อหาหลัก -->
+    <div class="container" id="main-container">
+        
+        <!-- 1. หน้าแรก -->
+        <div id="start-screen">
+            <div class="owner-img-container">
+                <img src="friend.jpg" alt="Namthip" class="owner-img">
+            </div>
+            <h1>🎉 Happy Birthday 🎉</h1>
+            <p class="big-text">ถึง... <b>Namthip</b></p>
+            <button class="btn-main" onclick="startGame()">เริ่มเลย 🎮</button>
+        </div>
+
+        <!-- 2. หน้าเล่นเกม -->
+        <div id="game-screen" class="hidden">
+            <h2 class="big-header">ต่อรูปให้ครบ! 🧩</h2>
+            <p>เวลาที่เหลือ: <b id="time">20</b> วินาที</p>
+            <div class="progress-container">
+                <div id="time-progress"></div>
+            </div>
+            <div class="puzzle" id="puzzle"></div>
+        </div>
+
+        <!-- 3. หน้าของขวัญ -->
+        <div id="gift-screen" class="hidden">
+            <h2 class="big-header">ว้าว! ชนะแล้ว 🎁</h2>
+            <p>จิ้มกล่องของขวัญสิ มีความลับจะบอก</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+        </div>
+
+        <!-- 4. หน้าคำอวยพร -->
+        <div id="wish-screen" class="hidden">
+            <h2 id="wish-title" class="big-header">💙 คำอวยพร 💙</h2>
+            <div class="message-box" id="msg"></div>
+            <button id="next-btn" class="btn-main hidden" onclick="nextWish()">ดูอันต่อไป ➡️</button>
+        </div>
+    </div>
+
+    <!-- 5. ฉากจบ Disco -->
+    <div id="final-dance-screen" class="hidden">
+        <div class="final-card">
+            <h2 id="final-msg"></h2>
+            <div id="final-cats-box"></div>
+            <button class="btn-main" onclick="location.reload()">เล่นอีกรอบ 🔄</button>
+        </div>
+    </div>
+
+    <!-- Floating Button ควบคุมเพลง -->
+    <div class="fab-container">
+        <div class="fab" onclick="toggleMusic()">🎵</div>
+    </div>
+
+    <!-- ไฟล์เสียง -->
+    <audio id="bgm" loop src="happy.mp3"></audio>
+    <audio id="laugh" src="laugh.mp3"></audio>
+    <audio id="sweet" loop src="sweet.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

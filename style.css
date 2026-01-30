@@ -1,0 +1,136 @@
+:root {
+    --primary: #00d2ff;
+    --secondary: #3a7bd5;
+    --bg: #eefbff;
+    --text: #1a365d;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0;
+    font-family: 'Itim', cursive;
+    background: linear-gradient(135deg, #eefbff 0%, #cae9ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px; /* ในคอมจะดูเป็นการ์ดพอดี ในมือถือจะขยายเต็มจอ */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px 20px;
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(0, 150, 255, 0.2);
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    border: 8px solid white;
+}
+
+/* รูปเจ้าของวันเกิด */
+.owner-img-container {
+    width: 130px; height: 130px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 5px solid var(--primary);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.owner-img { width: 100%; height: 100%; object-fit: cover; }
+
+h1 { color: var(--secondary); font-size: 2rem; margin: 10px 0; }
+.big-text { font-size: 1.4rem; color: #444; }
+.big-header { font-size: 1.7rem; color: var(--secondary); }
+
+/* จิ๊กซอว์ */
+.puzzle { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 8px; 
+    width: 100%; max-width: 320px; 
+    margin: 20px auto; 
+}
+.piece { 
+    aspect-ratio: 1; 
+    border-radius: 10px; 
+    border: 2px solid #fff; 
+    background-size: 300% 300%; 
+    cursor: pointer;
+    background-image: url('friend.jpg');
+    transition: 0.2s;
+}
+
+/* ปุ่ม */
+.btn-main {
+    background: linear-gradient(to right, #00d2ff, #3a7bd5);
+    color: white; border: none; padding: 18px 30px;
+    border-radius: 50px; font-size: 1.4rem; cursor: pointer;
+    width: 100%; font-family: 'Itim'; margin-top: 15px;
+    box-shadow: 0 8px 15px rgba(58, 123, 213, 0.3);
+}
+
+/* ข้อความอวยพร */
+.message-box {
+    background: #fff;
+    padding: 25px 20px;
+    border-radius: 25px;
+    font-size: 1.6rem;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    border: 5px solid transparent;
+}
+
+.rgb-text { font-weight: bold; animation: rgb-text 2s infinite linear; }
+.rgb-border { animation: rgb-border 1.5s infinite linear; }
+
+@keyframes rgb-text {
+    0% { color: #ff0055; } 33% { color: #00ff55; } 66% { color: #0055ff; } 100% { color: #ff0055; }
+}
+@keyframes rgb-border {
+    0% { border-color: red; filter: hue-rotate(0deg); }
+    100% { border-color: red; filter: hue-rotate(360deg); }
+}
+
+.gift-box { font-size: 80px; cursor: pointer; animation: bounce 1s infinite; margin: 20px 0; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* ฉากจบ DISCO */
+#final-dance-screen {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+    animation: disco-flash 0.15s infinite;
+    padding: 15px;
+}
+@keyframes disco-flash {
+    0% { background: rgba(255,0,0,0.4); } 50% { background: rgba(0,255,0,0.4); } 100% { background: rgba(0,0,255,0.4); }
+}
+.final-card {
+    background: white; padding: 40px 20px; border-radius: 40px;
+    width: 100%; max-width: 450px; text-align: center; border: 10px solid white;
+}
+
+.hidden { display: none !important; }
+
+.bouncing-cat {
+    position: fixed; font-size: 45px; z-index: 5;
+    pointer-events: none;
+}
+
+.fab-container { position: fixed; bottom: 25px; right: 25px; z-index: 110; }
+.fab { 
+    width: 60px; height: 60px; background: var(--primary); 
+    color: white; border-radius: 50%; display: flex; 
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.progress-container { width: 100%; height: 12px; background: #eee; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+#time-progress { width: 100%; height: 100%; background: var(--primary); transition: 0.3s; }
